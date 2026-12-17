@@ -111,7 +111,7 @@ class SettingsScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Singkilix Ultra Plan (4 Screens • 4K HDR)',
+                              'Singklix Ultra Plan (4 Screens • 4K HDR)',
                               style: TextStyle(
                                 color: Color(0xFF171923),
                                 fontSize: 14,

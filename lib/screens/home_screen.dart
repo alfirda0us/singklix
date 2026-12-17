@@ -243,7 +243,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Top Rated Row
               _buildDesktopSectionHeader(
-                title: 'Top Rated on Singkilix',
+                title: 'Top Rated on Singklix',
                 onSeeAll: () => appState.setNavIndex(1),
               ),
               const SizedBox(height: 14),
@@ -679,7 +679,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(height: 20),
 
-                        _buildSectionHeader('Top 10 Hari Ini di Singkilix (TMDB)'),
+                        _buildSectionHeader('Top 10 Hari Ini di Singklix (TMDB)'),
                         SizedBox(
                           height: 175,
                           child: ListView.builder(
@@ -772,7 +772,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Image.asset(
-                              'assets/singkilix_logo.png',
+                              'assets/singklix_logo.png',
                               width: 150,
                               height: 42,
                               fit: BoxFit.contain,

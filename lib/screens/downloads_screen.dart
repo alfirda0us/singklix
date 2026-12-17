@@ -178,7 +178,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: const [
-                      Text('Singkilix: 900 MB', style: TextStyle(color: Color(0xFFE50914), fontSize: 11)),
+                      Text('Singklix: 900 MB', style: TextStyle(color: Color(0xFFE50914), fontSize: 11)),
                       Text('Tersedia: 42 GB', style: TextStyle(color: Colors.white54, fontSize: 11)),
                     ],
                   ),

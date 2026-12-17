@@ -113,7 +113,7 @@ class _NewPopularScreenState extends State<NewPopularScreen>
                   ),
                   SizedBox(height: 4),
                   Text(
-                    'Upcoming premieres and the most-watched titles on Singkilix',
+                    'Upcoming premieres and the most-watched titles on Singklix',
                     style: TextStyle(color: Color(0xFF6B7280), fontSize: 13),
                   ),
                 ],

@@ -89,7 +89,7 @@ class MovieCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(2),
                     ),
                     child: const Text(
-                      'SINGKILIX',
+                      'SINGKLIX',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 8,

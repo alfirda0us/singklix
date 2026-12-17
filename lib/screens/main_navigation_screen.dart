@@ -618,7 +618,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             Padding(
               padding: const EdgeInsets.only(left: 6, bottom: 24),
               child: Image.asset(
-                'assets/singkilix_logo.png',
+                'assets/singklix_logo.png',
                 width: 132,
                 height: 34,
                 fit: BoxFit.contain,

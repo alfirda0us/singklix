@@ -46,7 +46,7 @@ class AppState extends ChangeNotifier {
     const AppNotification(
       id: 'n1',
       title: 'Avatar 3: Fire and Ash',
-      message: 'Now trending #1 on Singkilix in 4K Ultra HD.',
+      message: 'Now trending #1 on Singklix in 4K Ultra HD.',
       timeAgo: '10m ago',
     ),
     const AppNotification(

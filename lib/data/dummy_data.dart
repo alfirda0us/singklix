@@ -100,7 +100,7 @@ class DummyData {
     id: 'hero1',
     title: 'CYBER CITY 2099',
     description:
-        'In a future where artificial intelligence controls Singkilix City, a former cybernetics agent uncovers a hidden conspiracy that threatens humanity.',
+        'In a future where artificial intelligence controls Singklix City, a former cybernetics agent uncovers a hidden conspiracy that threatens humanity.',
     posterUrl: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600',
     backdropUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200',
     category: 'Sci-Fi',
@@ -208,7 +208,7 @@ class DummyData {
     ),
     Movie(
       id: 'm2',
-      title: 'SINGKILIX ACADEMY',
+      title: 'SINGKLIX ACADEMY',
       description: 'Kisah para siswa bertalenta super yang melatih kekuatan ajaib di sekolah tersembunyi.',
       posterUrl: 'https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?w=600',
       backdropUrl: 'https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?w=1200',
@@ -225,7 +225,7 @@ class DummyData {
       episodes: [
         Episode(
           number: 1,
-          title: 'Hari Pertama di Singkilix Academy',
+          title: 'Hari Pertama di Singklix Academy',
           duration: '24m',
           description: 'Aria menemukan kekuatan rahasianya saat ujian masuk sekolah supranatural.',
           thumbnailUrl: 'https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?w=400',
@@ -331,8 +331,8 @@ class DummyData {
   static final List<Movie> comingSoon = [
     Movie(
       id: 'cs1',
-      title: 'SINGKILIX: REVOLUTION 2026',
-      description: 'Era baru dimulai. Saksikan puncak petualangan agen terkuat di alam semesta Singkilix.',
+      title: 'SINGKLIX: REVOLUTION 2026',
+      description: 'Era baru dimulai. Saksikan puncak petualangan agen terkuat di alam semesta Singklix.',
       posterUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600',
       backdropUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200',
       category: 'Sci-Fi',

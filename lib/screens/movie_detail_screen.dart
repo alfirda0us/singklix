@@ -105,7 +105,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
                       ),
                       const Spacer(),
                       Image.asset(
-                        'assets/singkilix_logo.png',
+                        'assets/singklix_logo.png',
                         width: 120,
                         height: 30,
                         fit: BoxFit.contain,
@@ -172,7 +172,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
                                       borderRadius: BorderRadius.circular(14),
                                     ),
                                     child: const Text(
-                                      'SINGKILIX ORIGINAL',
+                                      'SINGKLIX ORIGINAL',
                                       style: TextStyle(
                                         color: Colors.white,
                                         fontSize: 10.5,
