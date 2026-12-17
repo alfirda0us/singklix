@@ -30,7 +30,7 @@ class MovieCard extends StatelessWidget {
           color: Colors.grey[900],
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),

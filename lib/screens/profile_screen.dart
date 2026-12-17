@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../data/dummy_data.dart';
 import '../models/movie_model.dart';
+import '../state/app_state.dart';
 import '../widgets/movie_card.dart';
 import 'movie_detail_screen.dart';
+import 'video_player_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -12,10 +14,289 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  UserProfile _selectedProfile = DummyData.profiles[0];
+  void _openDetail(Movie movie) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => MovieDetailScreen(movie: movie)),
+    );
+  }
+
+  void _playMovie(Movie movie) {
+    AppState.instance.recordWatch(movie);
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => VideoPlayerScreen(movie: movie)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final isDesktop = MediaQuery.sizeOf(context).width >= 900;
+    final appState = AppState.instance;
+
+    return ListenableBuilder(
+      listenable: appState,
+      builder: (context, _) {
+        if (isDesktop) {
+          return _buildDesktopProfile(appState);
+        }
+        return _buildMobileProfile(appState);
+      },
+    );
+  }
+
+  Widget _buildDesktopProfile(AppState appState) {
+    final profile = appState.activeProfile;
+    final favorites = appState.favorites;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Top Profile Banner Card
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(22),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.03),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 38,
+                  backgroundImage: NetworkImage(profile.avatarUrl),
+                ),
+                const SizedBox(width: 20),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            profile.name,
+                            style: const TextStyle(
+                              color: Color(0xFF171923),
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFEEF0),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Text(
+                              profile.isKids ? 'Kids Mode' : 'Ultra Member',
+                              style: const TextStyle(
+                                color: Color(0xFFE50914),
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${favorites.length} Favorites  •  ${appState.downloads.length} Downloads  •  ${appState.continueWatching.length} In Progress',
+                        style: const TextStyle(
+                          color: Color(0xFF6B7280),
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => appState.setNavIndex(4),
+                  icon: const Icon(Icons.settings_outlined, size: 18),
+                  label: const Text('Settings'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF171923),
+                    side: const BorderSide(color: Color(0xFFE5E7EB)),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18, vertical: 12),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(22)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 22),
+
+          // Switch Profile
+          const Text(
+            'Switch Profile',
+            style: TextStyle(
+              color: Color(0xFF171923),
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: DummyData.profiles.map((p) {
+              final isSelected = p.id == profile.id;
+              return Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: InkWell(
+                  onTap: () => appState.setActiveProfile(p),
+                  borderRadius: BorderRadius.circular(18),
+                  child: Container(
+                    width: 150,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: isSelected
+                            ? const Color(0xFFE50914)
+                            : const Color(0xFFEAECEF),
+                        width: isSelected ? 2 : 1,
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        CircleAvatar(
+                          radius: 26,
+                          backgroundImage: NetworkImage(p.avatarUrl),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          p.name,
+                          style: TextStyle(
+                            color: const Color(0xFF171923),
+                            fontSize: 13.5,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 24),
+
+          // Watchlist preview
+          Row(
+            children: [
+              const Text(
+                'My Saved List',
+                style: TextStyle(
+                  color: Color(0xFF171923),
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const Spacer(),
+              TextButton(
+                onPressed: () => appState.setNavIndex(2),
+                child: const Text(
+                  'View all',
+                  style: TextStyle(color: Color(0xFFE50914), fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 175,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: favorites.length,
+              separatorBuilder: (context, index) => const SizedBox(width: 16),
+              itemBuilder: (context, index) {
+                final movie = favorites[index];
+                return InkWell(
+                  onTap: () => _openDetail(movie),
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    width: 240,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.network(
+                          movie.backdropUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Container(color: const Color(0xFF39404D)),
+                        ),
+                        Container(
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [Colors.transparent, Color(0xCC0D0E12)],
+                              stops: [0.45, 1.0],
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 14,
+                          right: 54,
+                          bottom: 12,
+                          child: Text(
+                            movie.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          right: 10,
+                          bottom: 10,
+                          child: InkWell(
+                            onTap: () => _playMovie(movie),
+                            child: Container(
+                              width: 32,
+                              height: 32,
+                              decoration: const BoxDecoration(
+                                color: Color(0xFFE50914),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.play_arrow_rounded,
+                                  color: Colors.white, size: 18),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMobileProfile(AppState appState) {
+    final selectedProfile = appState.activeProfile;
     return Scaffold(
       backgroundColor: const Color(0xFF141414),
       appBar: AppBar(
@@ -41,19 +322,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Profile Switcher Horizontal List
             SizedBox(
               height: 100,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: DummyData.profiles.map((profile) {
-                  final isSelected = profile.id == _selectedProfile.id;
+                  final isSelected = profile.id == selectedProfile.id;
                   return GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _selectedProfile = profile;
-                      });
-                    },
+                    onTap: () => appState.setActiveProfile(profile),
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 10),
                       child: Column(
@@ -62,7 +338,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: isSelected ? const Color(0xFFE50914) : Colors.transparent,
+                                color: isSelected
+                                    ? const Color(0xFFE50914)
+                                    : Colors.transparent,
                                 width: 3,
                               ),
                             ),
@@ -82,7 +360,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             style: TextStyle(
                               color: isSelected ? Colors.white : Colors.white54,
                               fontSize: 12,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                              fontWeight: isSelected
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
                             ),
                           ),
                         ],
@@ -93,8 +373,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 24),
-
-            // My List Carousel
             const Text(
               'Daftar Saya',
               style: TextStyle(
@@ -113,21 +391,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   final movie = DummyData.trendingMovies[index];
                   return MovieCard(
                     movie: movie,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => MovieDetailScreen(movie: movie),
-                        ),
-                      );
-                    },
+                    onTap: () => _openDetail(movie),
                   );
                 },
               ),
             ),
             const SizedBox(height: 30),
-
-            // Settings Options List
             _buildSettingsItem(
               icon: Icons.notifications,
               title: 'Notifikasi',
@@ -153,8 +422,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onTap: () {},
             ),
             const SizedBox(height: 24),
-
-            // Sign Out Button
             Center(
               child: TextButton(
                 onPressed: () {
@@ -198,7 +465,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         leading: Icon(icon, color: Colors.white),
         title: Text(
           title,
-          style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold),
+          style: const TextStyle(
+              color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold),
         ),
         subtitle: Text(
           subtitle,

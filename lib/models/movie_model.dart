@@ -9,6 +9,7 @@ class Movie {
   final String year;
   final String duration; // e.g., '2j 15m' or '3 Musim'
   final double matchScore; // e.g. 98% Match
+  final double imdbRating; // e.g. 8.2
   final List<String> genres;
   final List<String> cast;
   final bool isTvShow;
@@ -27,6 +28,7 @@ class Movie {
     required this.year,
     required this.duration,
     required this.matchScore,
+    this.imdbRating = 8.2,
     required this.genres,
     required this.cast,
     this.isTvShow = false,
@@ -50,6 +52,46 @@ class Episode {
     required this.description,
     required this.thumbnailUrl,
   });
+}
+
+class ContinueWatchingItem {
+  final Movie movie;
+  final String subtitle;
+  final double progress;
+  final Episode? episode;
+
+  const ContinueWatchingItem({
+    required this.movie,
+    required this.subtitle,
+    required this.progress,
+    this.episode,
+  });
+}
+
+class AppNotification {
+  final String id;
+  final String title;
+  final String message;
+  final String timeAgo;
+  final bool isUnread;
+
+  const AppNotification({
+    required this.id,
+    required this.title,
+    required this.message,
+    required this.timeAgo,
+    this.isUnread = true,
+  });
+
+  AppNotification copyWith({bool? isUnread}) {
+    return AppNotification(
+      id: id,
+      title: title,
+      message: message,
+      timeAgo: timeAgo,
+      isUnread: isUnread ?? this.isUnread,
+    );
+  }
 }
 
 class UserProfile {

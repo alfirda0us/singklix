@@ -70,7 +70,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   ),
                   Switch(
                     value: _smartDownloads,
-                    activeColor: const Color(0xFFE50914),
+                    activeThumbColor: const Color(0xFFE50914),
                     onChanged: (val) {
                       setState(() {
                         _smartDownloads = val;

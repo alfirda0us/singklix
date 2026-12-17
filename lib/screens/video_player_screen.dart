@@ -112,7 +112,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     ),
                   ),
                   Container(
-                    color: Colors.black.withOpacity(0.3),
+                    color: Colors.black.withValues(alpha: 0.3),
                   ),
                   if (!_isPlaying && !_showControls)
                     const Icon(Icons.pause, size: 80, color: Colors.white54),
@@ -216,7 +216,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                                   shape: BoxShape.circle,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFFE50914).withOpacity(0.5),
+                                      color: const Color(0xFFE50914).withValues(alpha: 0.5),
                                       blurRadius: 16,
                                     ),
                                   ],
