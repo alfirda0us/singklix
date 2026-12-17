@@ -80,129 +80,114 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   }
 
   Widget _buildDesktopLayout() {
-    return Container(
-      color: const Color(0xFFEFF2F8),
-      alignment: Alignment.center,
-      padding: const EdgeInsets.fromLTRB(28, 28, 28, 88),
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 1240, maxHeight: 760),
-        decoration: BoxDecoration(
-          color: const Color(0xFFF8F9FC),
-          borderRadius: BorderRadius.circular(34),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.12),
-              blurRadius: 28,
-              offset: const Offset(0, 12),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FC),
+      body: Material(
+        color: const Color(0xFFF8F9FC),
+        child: Row(
+          children: [
+            Container(
+              width: 250,
+              height: double.infinity,
+              padding: const EdgeInsets.fromLTRB(18, 26, 18, 18),
+              decoration: const BoxDecoration(
+                color: Color(0xFFFFFFFF),
+                border: Border(
+                  right: BorderSide(color: Color(0xFFE8EAF0), width: 1),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Image.asset(
+                      'assets/singkilix_logo.png',
+                      width: 185,
+                      height: 50,
+                      fit: BoxFit.contain,
+                      alignment: Alignment.centerLeft,
+                    ),
+                  ),
+                  const SizedBox(height: 26),
+                  _DesktopSideItem(
+                    icon: Icons.home_outlined,
+                    label: 'Home',
+                    selected: _currentIndex == 0,
+                    onTap: () => setState(() => _currentIndex = 0),
+                  ),
+                  _DesktopSideItem(
+                    icon: Icons.explore_outlined,
+                    label: 'Explore',
+                    selected: _currentIndex == 1,
+                    badge: true,
+                    onTap: () => setState(() => _currentIndex = 1),
+                  ),
+                  _DesktopSideItem(
+                    icon: Icons.favorite_border,
+                    label: 'Favorite',
+                    selected: false,
+                    onTap: () {},
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 15),
+                    child: Divider(height: 1, color: Color(0xFFE7E9EF)),
+                  ),
+                  _DesktopSideItem(
+                    icon: Icons.person_outline,
+                    label: 'Profile',
+                    selected: _currentIndex == 3,
+                    onTap: () => setState(() => _currentIndex = 3),
+                  ),
+                  _DesktopSideItem(
+                    icon: Icons.settings_outlined,
+                    label: 'Settings',
+                    selected: false,
+                    onTap: () {},
+                  ),
+                  const SizedBox(height: 18),
+                  const Text(
+                    'Continue watching',
+                    style: TextStyle(
+                      color: Color(0xFF172033),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  ...[
+                    ('Stranger Things', 'EP 3'),
+                    ('Stranger Things', 'EP 4'),
+                    ('Stranger Things', 'EP 5'),
+                  ].map((item) => _ContinueWatchingItem(
+                        title: item.$1,
+                        episode: item.$2,
+                      )),
+                ],
+              ),
+            ),
+            Expanded(
+              child: Stack(
+                children: [
+                  IndexedStack(
+                    index: _currentIndex,
+                    children: _screens,
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 18,
+                    child: Center(
+                      child: _DesktopBottomDock(
+                        currentIndex: _currentIndex,
+                        onTap: (index) => setState(() => _currentIndex = index),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(34),
-          child: Row(
-            children: [
-              Container(
-                width: 235,
-                padding: const EdgeInsets.fromLTRB(18, 26, 18, 18),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFFFFFFF),
-                  border: Border(
-                    right: BorderSide(color: Color(0xFFE8EAF0), width: 1),
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: Image.asset(
-                        'assets/singkilix_logo.png',
-                        width: 185,
-                        height: 50,
-                        fit: BoxFit.contain,
-                        alignment: Alignment.centerLeft,
-                      ),
-                    ),
-                    const SizedBox(height: 26),
-                    _DesktopSideItem(
-                      icon: Icons.home_outlined,
-                      label: 'Home',
-                      selected: _currentIndex == 0,
-                      onTap: () => setState(() => _currentIndex = 0),
-                    ),
-                    _DesktopSideItem(
-                      icon: Icons.explore_outlined,
-                      label: 'Explore',
-                      selected: _currentIndex == 1,
-                      badge: true,
-                      onTap: () => setState(() => _currentIndex = 1),
-                    ),
-                    _DesktopSideItem(
-                      icon: Icons.favorite_border,
-                      label: 'Favorite',
-                      selected: false,
-                      onTap: () {},
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 15),
-                      child: Divider(height: 1, color: Color(0xFFE7E9EF)),
-                    ),
-                    _DesktopSideItem(
-                      icon: Icons.person_outline,
-                      label: 'Profile',
-                      selected: _currentIndex == 3,
-                      onTap: () => setState(() => _currentIndex = 3),
-                    ),
-                    _DesktopSideItem(
-                      icon: Icons.settings_outlined,
-                      label: 'Settings',
-                      selected: false,
-                      onTap: () {},
-                    ),
-                    const SizedBox(height: 18),
-                    const Text(
-                      'Continue watching',
-                      style: TextStyle(
-                        color: Color(0xFF172033),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    ...[
-                      ('Stranger Things', 'EP 3'),
-                      ('Stranger Things', 'EP 4'),
-                      ('Stranger Things', 'EP 5'),
-                    ].map((item) => _ContinueWatchingItem(
-                          title: item.$1,
-                          episode: item.$2,
-                        )),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Stack(
-                  children: [
-                    IndexedStack(
-                      index: _currentIndex,
-                      children: _screens,
-                    ),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 18,
-                      child: Center(
-                        child: _DesktopBottomDock(
-                          currentIndex: _currentIndex,
-                          onTap: (index) => setState(() => _currentIndex = index),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
