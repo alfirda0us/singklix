@@ -148,7 +148,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             _buildSettingsItem(
               icon: Icons.help_outline,
-              title: 'Pusat Bantuan Singklix',
+              title: 'Pusat Bantuan Singkilix',
               subtitle: 'Hubungi dukungan pelanggan 24/7',
               onTap: () {},
             ),
@@ -163,7 +163,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   );
                 },
                 child: const Text(
-                  'Keluar dari Singklix',
+                  'Keluar dari Singkilix',
                   style: TextStyle(
                     color: Colors.white54,
                     fontSize: 14,
@@ -175,7 +175,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: 10),
             const Center(
               child: Text(
-                'Versi Singklix v3.5.0 (Build 2025)',
+                'Versi Singkilix v3.5.0 (Build 2025)',
                 style: TextStyle(color: Colors.white24, fontSize: 11),
               ),
             ),

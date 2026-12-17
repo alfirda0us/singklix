@@ -24,7 +24,7 @@ class DummyData {
     id: 'hero1',
     title: 'CYBER CITY 2099',
     description:
-        'Di masa depan di mana kecerdasan buatan mengendalikan seluruh megakota Singklix City, seorang agen mantan cybernetics menemukan konspirasi tersembunyi yang dapat menghancurkan kemanusiaan.',
+        'Di masa depan di mana kecerdasan buatan mengendalikan seluruh megakota Singkilix City, seorang agen mantan cybernetics menemukan konspirasi tersembunyi yang dapat menghancurkan kemanusiaan.',
     posterUrl: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600',
     backdropUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200',
     category: 'Sci-Fi & Action',
@@ -125,7 +125,7 @@ class DummyData {
     ),
     Movie(
       id: 'm2',
-      title: 'SINGKLIX ACADEMY',
+      title: 'SINGKILIX ACADEMY',
       description: 'Kisah para siswa bertalenta super yang melatih kekuatan ajaib di sekolah tersembunyi.',
       posterUrl: 'https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?w=600',
       backdropUrl: 'https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?w=1200',
@@ -141,7 +141,7 @@ class DummyData {
       episodes: [
         Episode(
           number: 1,
-          title: 'Hari Pertama di Singklix Academy',
+          title: 'Hari Pertama di Singkilix Academy',
           duration: '24m',
           description: 'Aria menemukan kekuatan rahasianya saat ujian masuk sekolah supranatural.',
           thumbnailUrl: 'https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?w=400',
@@ -242,8 +242,8 @@ class DummyData {
   static final List<Movie> comingSoon = [
     Movie(
       id: 'cs1',
-      title: 'SINGKLIX: REVOLUTION 2026',
-      description: 'Era baru dimulai. Saksikan puncak petualangan agen terkuat di alam semesta Singklix.',
+      title: 'SINGKILIX: REVOLUTION 2026',
+      description: 'Era baru dimulai. Saksikan puncak petualangan agen terkuat di alam semesta Singkilix.',
       posterUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600',
       backdropUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200',
       category: 'Sci-Fi Action',

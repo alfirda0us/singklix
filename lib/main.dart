@@ -12,7 +12,7 @@ class SingklixApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Singklix - Streaming Movies & TV',
+      title: 'Singkilix - Streaming Movies & TV',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,

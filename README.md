@@ -1,6 +1,6 @@
-# singklix
+# Singkilix
 
-Singklix - Streaming Movies & TV (Netflix Version)
+Singkilix - Streaming Movies & TV (Netflix Version)
 
 ## Getting Started
 
